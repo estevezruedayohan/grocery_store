@@ -1,0 +1,31 @@
+{
+  "name": "grocery_store",
+  "version": "1.0.0",
+  "description": "Academic project: E-commerce platform for a grocery store",
+  "keywords": [
+    "ecommerce",
+    "groceries",
+    "store"
+  ],
+  "homepage": "https://github.com/estevezruedayohan/grocery_store#readme",
+  "bugs": {
+    "url": "https://github.com/estevezruedayohan/grocery_store/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/estevezruedayohan/grocery_store.git"
+  },
+  "license": "ISC",
+  "author": "Yohan Estevez",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mongoose": "^9.0.1"
+  }
+}
