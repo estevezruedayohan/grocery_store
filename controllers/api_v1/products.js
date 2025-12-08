@@ -7,6 +7,13 @@ const { validateJwtToken } = require('../../middleware/jwt.js')
 
 // Return all products in the collection.
 router.get('/products/', async (req, res) => {
+  /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.tags = ["Products"]
+    #swagger.summary = "Return all products in the collection"
+  
+  */
     try {
         const products = await Product.find().lean()
         res.json(products)
@@ -18,6 +25,13 @@ router.get('/products/', async (req, res) => {
 
 // Return a single product in the collection given its SKU.
 router.get('/products/:sku', async (req, res) => {
+  /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.tags = ["Products"]
+    #swagger.summary = "Return a single product in the collection given its SKU"
+  
+  */
   try {
     const raw = req.params.sku || ''
     const sku = raw.trim().toUpperCase()
@@ -32,6 +46,13 @@ router.get('/products/:sku', async (req, res) => {
 
 // Add a product into the collection. New data in request body.
 router.post('/products/', validateJwtToken, async (req, res) => {
+  /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.tags = ["Products"]
+    #swagger.summary = "Add a product into the collection. New data in request body"
+  
+  */
   try {
       
     const { sku, name, price, stockOnHand } = req.body
@@ -71,6 +92,13 @@ router.post('/products/', validateJwtToken, async (req, res) => {
 
 // Replace a product in the collection given its SKU. New data in request body.
 router.put('/products/:sku', validateJwtToken, async (req, res) => {
+  /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.tags = ["Products"]
+    #swagger.summary = "Replace a product in the collection given its SKU. New data in request body"
+  
+  */
   try {
     const sku = (req.params.sku || '').trim().toUpperCase()
     const { sku: newSku, name, price, stockOnHand } = req.body
@@ -117,6 +145,13 @@ router.put('/products/:sku', validateJwtToken, async (req, res) => {
 
 // Update a product in the collection given its SKU. New data in request body – can be any combination of product data.
 router.patch('/products/:sku', validateJwtToken, async (req, res) => {
+  /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.tags = ["Products"]
+    #swagger.summary = "Update a product in the collection given its SKU. New data in request body - can be any combination of product data"
+  
+  */
   try {
     const sku = (req.params.sku || '').trim().toUpperCase()
     const updateData = {}
@@ -161,6 +196,13 @@ router.patch('/products/:sku', validateJwtToken, async (req, res) => {
 
 // Remove a product from the collection given its SKU.
 router.delete('/products/:sku', validateJwtToken, async (req, res) => {
+  /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.tags = ["Products"]
+    #swagger.summary = "Remove a product from the collection given its SKU"
+  
+  */
   try {
     const sku = (req.params.sku || '').trim().toUpperCase()
     const deletedProduct = await Product.findOneAndDelete({ sku })

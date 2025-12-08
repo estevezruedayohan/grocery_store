@@ -11,6 +11,13 @@ const { validateJwtToken } = require('../../middleware/jwt.js')
 
 // Add a new employee
 router.post('/employees', validateJwtToken, async (req, res) => {
+    /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.tags = ["Employees"]
+    #swagger.summary = "Add an employee into the collection. New data in request body"
+  
+  */
     
     const dataEmployee = {
         empId: req.body.empId,
@@ -29,11 +36,11 @@ router.post('/employees', validateJwtToken, async (req, res) => {
     try {
 
         const newEmployee = new Employee({
-            empId: empId,
-            firstName: firstName.trim(),
-            lastName: lastName.trim(),
-            username: username.trim(),
-            password: newHash
+            empId: dataEmployee.empId,
+            firstName: dataEmployee.firstName.trim(),
+            lastName: dataEmployee.lastName.trim(),
+            username: dataEmployee.username.trim(),
+            password: dataEmployee.password
             })
 
         await Employee.validate(newEmployee)
@@ -45,7 +52,7 @@ router.post('/employees', validateJwtToken, async (req, res) => {
         console.error(err)
 
         if (err.code === 11000) {
-            return res.status(400).json({ message: 'SKU already exists' })
+            return res.status(400).json({ message: 'EmpId already exists' })
         }
 
         if (err.name === 'ValidationError') {
@@ -59,6 +66,13 @@ router.post('/employees', validateJwtToken, async (req, res) => {
 // Login
 // POST /api/v1/employees/login
 router.post('/employees/login', async (req, res) => {
+    /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.tags = ["Employees"]
+    #swagger.summary = "Allows an employee to log in given a valid username + password. On successful login, a JWT token is provided that should give access to secured endpoints until the token expires"
+  
+  */
     
     // Get request data
     const username = req.body.username;

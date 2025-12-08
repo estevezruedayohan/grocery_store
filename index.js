@@ -3,6 +3,8 @@ require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
 const mongoose = require('mongoose')
+const swaggerUi = require('swagger-ui-express')
+
 const productController = require('./controllers/api_v1/products.js')
 const employeeController = require('./controllers/api_v1/employees.js')
 
@@ -30,6 +32,15 @@ const options = {
 
 app.use(cors(options))
 
+/**
+ * OpenAPI/Swagger API documentation
+ * 
+ */
+
+const swaggerFile = require('./swagger.json')
+app.use('/swagger/v1', swaggerUi.serve, swaggerUi.setup(swaggerFile))
+
+
 const dbConnection = mongoose.connection
 
 dbConnection.on("error", (err) => {
@@ -49,6 +60,12 @@ mongoose
     })
 
 app.get('/', (req, res) => {
+    /*
+    Swagger/OpenAPI Documentation 
+
+    #swagger.ignore = true
+  
+  */
   res.send('This is an API for testing MongoDB connectivity. You should use /api/v1/')
 })
 
