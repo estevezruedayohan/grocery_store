@@ -31,8 +31,8 @@ username: {
     required: [true, 'Username is required'],
     unique: [ true, 'Username is already in use'],
     trim: true,
-    maxLength: [12, 'Username must be at most 12 characters'],
-    match: [usernameRegex, 'Username must be a minimum of 6 and maximum of 15 characters']
+    maxLength: [15, 'Username must be at most 15 characters'],
+    match: [usernameRegex, 'Username must be a minimum of 6 and maximum of 15 characters - No numbers or symbols.']
   },
   password: {
     type: String,

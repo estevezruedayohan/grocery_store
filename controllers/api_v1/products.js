@@ -3,9 +3,10 @@
 const express = require('express')
 const router = express.Router()
 const Product = require('../../models/Product.js')
+const { validateJwtToken } = require('../../middleware/jwt.js')
 
 // Return all products in the collection.
-router.get('/', async (req, res) => {
+router.get('/products/', async (req, res) => {
     try {
         const products = await Product.find().lean()
         res.json(products)
@@ -16,7 +17,7 @@ router.get('/', async (req, res) => {
 })
 
 // Return a single product in the collection given its SKU.
-router.get('/:sku', async (req, res) => {
+router.get('/products/:sku', async (req, res) => {
   try {
     const raw = req.params.sku || ''
     const sku = raw.trim().toUpperCase()
@@ -30,7 +31,7 @@ router.get('/:sku', async (req, res) => {
 })
 
 // Add a product into the collection. New data in request body.
-router.post('/', async (req, res) => {
+router.post('/products/', validateJwtToken, async (req, res) => {
   try {
       
     const { sku, name, price, stockOnHand } = req.body
@@ -69,7 +70,7 @@ router.post('/', async (req, res) => {
 })
 
 // Replace a product in the collection given its SKU. New data in request body.
-router.put('/:sku', async (req, res) => {
+router.put('/products/:sku', validateJwtToken, async (req, res) => {
   try {
     const sku = (req.params.sku || '').trim().toUpperCase()
     const { sku: newSku, name, price, stockOnHand } = req.body
@@ -115,7 +116,7 @@ router.put('/:sku', async (req, res) => {
 })
 
 // Update a product in the collection given its SKU. New data in request body – can be any combination of product data.
-router.patch('/:sku', async (req, res) => {
+router.patch('/products/:sku', validateJwtToken, async (req, res) => {
   try {
     const sku = (req.params.sku || '').trim().toUpperCase()
     const updateData = {}
@@ -159,7 +160,7 @@ router.patch('/:sku', async (req, res) => {
 })
 
 // Remove a product from the collection given its SKU.
-router.delete('/:sku', async (req, res) => {
+router.delete('/products/:sku', validateJwtToken, async (req, res) => {
   try {
     const sku = (req.params.sku || '').trim().toUpperCase()
     const deletedProduct = await Product.findOneAndDelete({ sku })

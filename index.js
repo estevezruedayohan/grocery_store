@@ -3,7 +3,8 @@ require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
 const mongoose = require('mongoose')
-const routerApi = require('./controllers/api_v1/router.js')
+const productController = require('./controllers/api_v1/products.js')
+const employeeController = require('./controllers/api_v1/employees.js')
 
 const app = express()
 
@@ -35,10 +36,12 @@ dbConnection.on("error", (err) => {
     console.log("DB error: " + err)
 })
 
-mongoose.connect(dbConnectionString)
+mongoose
+    .connect(dbConnectionString)
     .then(() => {
         console.log("DB connected successfully!")
-        app.use('/api/v1/products', routerApi)
+        app.use('/api/v1', productController);
+        app.use('/api/v1', employeeController);
     })
     .catch((err) => {
         console.error("Database connection error: " + err)
