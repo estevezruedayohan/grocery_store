@@ -2,7 +2,7 @@
 
 const express = require('express')
 const router = express.Router()
-const Product = require('../../models/product.js')
+const Product = require('../../models/Product.js')
 
 // Return all products in the collection.
 router.get('/', async (req, res) => {

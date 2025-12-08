@@ -10,7 +10,7 @@ const app = express()
 const db_username = process.env.DB_USERNAME
 const db_password = process.env.DB_PASSWORD
 const db_name = process.env.DB_NAME
-const port = process.env.DB_PORT || 3000
+const port = process.env.PORT
 
 // const dbConnectionString = `mongodb+srv://${db_username}:${db_password}@cluster0.ge7znsu.mongodb.net/?appName=Cluster0`
 const dbConnectionString = `mongodb://${db_username}:${db_password}@127.0.0.1:27017/${db_name}?authSource=admin`
@@ -22,7 +22,9 @@ app.use(express.json())
 const options = {
     origin: "*",
     methods: "GET, HEAD, POST, PUT, PATCH, DELETE",
-    optionsSuccessStatus: 200
+    optionsSuccessStatus: 200,
+    allowedHeaders: 'Content-Type,Authorization',
+    credentials: true
 }
 
 app.use(cors(options))
